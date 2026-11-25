@@ -1,0 +1,444 @@
+/* style.css - Sistema de diseño HSL Neon Dungeon / Cyber-Fantasy Dark */
+:root {
+  --bg-primary: hsl(255, 35%, 8%);
+  --bg-surface: hsl(255, 30%, 12%);
+  --bg-card: hsla(255, 25%, 16%, 0.75);
+  --bg-card-hover: hsla(255, 25%, 22%, 0.85);
+
+  --border-subtle: hsla(260, 40%, 30%, 0.4);
+  --border-bright: hsla(185, 100%, 55%, 0.7);
+  --border-accent: hsla(285, 90%, 65%, 0.6);
+
+  --text-main: hsl(210, 40%, 96%);
+  --text-muted: hsl(250, 20%, 70%);
+  --text-accent: hsl(185, 100%, 65%);
+  --text-gold: hsl(45, 100%, 65%);
+
+  --color-cyan: hsl(185, 100%, 50%);
+  --color-purple: hsl(285, 95%, 65%);
+  --color-crimson: hsl(10, 90%, 55%);
+  --color-gold: hsl(45, 100%, 60%);
+  --color-green: hsl(145, 90%, 55%);
+
+  --shadow-neon: 0 0 15px hsla(185, 100%, 50%, 0.35);
+  --shadow-purple: 0 0 15px hsla(285, 90%, 65%, 0.35);
+  --shadow-gold: 0 0 15px hsla(45, 100%, 60%, 0.35);
+
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Header semántico */
+header {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(10px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-icon {
+  font-size: 1.8rem;
+  color: var(--color-cyan);
+  filter: drop-shadow(0 0 8px var(--color-cyan));
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 1.5px;
+  background: linear-gradient(90deg, var(--color-cyan), var(--color-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.player-stats-bar {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+}
+
+.stat-pill {
+  background: var(--bg-card);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stat-pill .val {
+  color: var(--color-gold);
+  font-weight: bold;
+}
+
+/* Layout Principal */
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 1.25rem;
+  padding: 1.25rem;
+}
+
+.canvas-viewport {
+  background: var(--bg-surface);
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 30px hsla(255, 30%, 5%, 0.7);
+}
+
+.viewport-header {
+  padding: 0.75rem 1rem;
+  background: hsla(255, 25%, 14%, 0.8);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.portal-status-badge {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+
+.status-open {
+  color: var(--color-green);
+  text-shadow: 0 0 8px var(--color-green);
+}
+
+.status-closed {
+  color: var(--color-crimson);
+  text-shadow: 0 0 8px var(--color-crimson);
+}
+
+#dungeonCanvas {
+  width: 100%;
+  height: 520px;
+  display: block;
+  cursor: crosshair;
+}
+
+/* Panel Lateral del Arquitecto Cuántico */
+.architect-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.panel-card {
+  background: var(--bg-card);
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  padding: 1rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.panel-card h2 {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--text-accent);
+  margin-bottom: 0.75rem;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Controles de Sliders */
+.control-group {
+  margin-bottom: 0.85rem;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-bottom: 0.35rem;
+  color: var(--text-muted);
+}
+
+.label-row .val {
+  color: var(--color-cyan);
+  font-family: var(--font-display);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--color-cyan);
+  cursor: pointer;
+}
+
+/* Métricas Cuánticas */
+.metric-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.metric-box {
+  background: hsla(255, 30%, 10%, 0.6);
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.metric-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.metric-val {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--text-gold);
+  margin-top: 0.2rem;
+}
+
+/* Radar Landscape */
+.radar-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#radarCanvas {
+  width: 100%;
+  height: 120px;
+  border-radius: 6px;
+  border: 1px solid var(--border-bright);
+  cursor: crosshair;
+}
+
+.radar-hint {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Botones con estilo Cyberpunk Neón */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.btn {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  padding: 0.65rem 1rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-cyan {
+  background: hsla(185, 100%, 45%, 0.15);
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+}
+.btn-cyan:hover {
+  background: var(--color-cyan);
+  color: hsl(255, 35%, 10%);
+  box-shadow: var(--shadow-neon);
+}
+
+.btn-purple {
+  background: hsla(285, 90%, 55%, 0.15);
+  border-color: var(--color-purple);
+  color: var(--color-purple);
+}
+.btn-purple:hover {
+  background: var(--color-purple);
+  color: #fff;
+  box-shadow: var(--shadow-purple);
+}
+
+.btn-gold {
+  background: hsla(45, 100%, 50%, 0.15);
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+.btn-gold:hover {
+  background: var(--color-gold);
+  color: hsl(255, 35%, 10%);
+  box-shadow: var(--shadow-gold);
+}
+
+/* Consola de Logs */
+.log-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-height: 180px;
+}
+
+.log-scroll {
+  flex: 1;
+  overflow-y: auto;
+  font-family: monospace;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  padding-right: 0.5rem;
+}
+
+.log-entry {
+  margin-bottom: 0.35rem;
+  border-bottom: 1px solid hsla(260, 30%, 25%, 0.3);
+  padding-bottom: 0.2rem;
+}
+
+.log-time {
+  color: var(--text-muted);
+}
+
+/* Modales */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 8, 20, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-bright);
+  border-radius: 10px;
+  width: 90%;
+  max-width: 580px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-neon);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  color: var(--color-cyan);
+  font-size: 1.1rem;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.code-view {
+  background: hsl(255, 35%, 6%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 1rem;
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--color-cyan);
+  max-height: 350px;
+  overflow-y: auto;
+  white-space: pre;
+}
+
+/* Modal de Combate */
+.combat-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.enemy-card {
+  background: hsla(0, 70%, 20%, 0.3);
+  border: 1px solid var(--color-crimson);
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.combat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* Footer */
+footer {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  padding: 0.75rem 1.5rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1024px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
